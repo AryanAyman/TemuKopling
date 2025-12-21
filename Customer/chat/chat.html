@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Chat Riders KSJ</title>
+    <link rel="stylesheet" href="../chat/style.css" />
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+  </head>
+  <body>
+    <main class="chat-app">
+      <!-- ========== SIDEBAR RIDER LIST ========== -->
+      <aside class="rider-list" id="riderList">
+        <header class="rider-list__header">
+          <div class="header-title">
+            <i data-feather="message-circle"></i>
+            <h2>Chat Riders</h2>
+          </div>
+          <div class="search-wrapper">
+            <i data-feather="search"></i>
+            <input
+              id="search"
+              type="text"
+              placeholder="Cari rider..."
+              aria-label="Cari rider"
+            />
+          </div>
+        </header>
+        <ul class="rider-list__items" id="riders"></ul>
+      </aside>
+
+      <!-- ========== CHAT PANEL ========== -->
+      <section class="chat-panel" id="chatPanel" aria-live="polite">
+        <!-- Header Chat -->
+        <div class="chat-panel__header">
+          <button id="backBtn" class="back-btn" aria-label="Kembali">
+            <i data-feather="arrow-left"></i>
+          </button>
+          <div class="chat-title">
+            <div class="avatar" id="chatAvatar"></div>
+            <div class="chat-info">
+              <div id="chatName" class="chat-name">
+                Pilih rider untuk mulai chat
+              </div>
+              <div id="chatStatus" class="chat-status">
+                <i data-feather="circle" class="status-icon"></i>
+                <span>Offline</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Messages Area -->
+        <div class="chat-panel__body" id="messages">
+          <div class="empty">
+            <i data-feather="message-square"></i>
+            <p>Belum ada pesan. Pilih rider untuk memulai percakapan.</p>
+          </div>
+        </div>
+
+        <!-- Message Composer -->
+        <form id="composer" class="composer" aria-label="Kirim pesan">
+          <div class="input-wrapper">
+            <input
+              id="messageInput"
+              type="text"
+              placeholder="Ketik pesan..."
+              autocomplete="off"
+              disabled
+              aria-label="Ketik pesan"
+            />
+          </div>
+          <button type="submit" id="sendBtn" disabled aria-label="Kirim">
+            <i data-feather="send"></i>
+            <span>Kirim</span>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="chat.js"></script>
+    <script>
+      // Initialize Feather Icons
+      feather.replace();
+
+      // Re-initialize icons when DOM changes
+      const observer = new MutationObserver(() => {
+        feather.replace();
+      });
+
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+      });
+    </script>
+  </body>
+</html>

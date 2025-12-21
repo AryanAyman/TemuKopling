@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - Riders KSJ</title>
+    <link
+      href="https://api.mapbox.com/mapbox-gl-js/v3.0.1/mapbox-gl.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="rider.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="logo">☕</div>
+          <div class="brand">
+            <h2>Riders KSJ</h2>
+            <p id="riderName">Loading...</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="#" class="nav-item active" data-page="ngetem">
+            <span class="icon">📍</span>
+            <span>Ngetem</span>
+          </a>
+          <a href="#" class="nav-item" data-page="menu">
+            <span class="icon">☕</span>
+            <span>Menu Kopi</span>
+          </a>
+          <a href="#" class="nav-item" data-page="history">
+            <span class="icon">📊</span>
+            <span>Riwayat</span>
+          </a>
+          <a href="#" class="nav-item" data-page="profile">
+            <span class="icon">👤</span>
+            <span>Profil</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="btn-logout" id="logoutBtn">
+            <span class="icon">🚪</span>
+            Keluar
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Header -->
+        <header class="top-header">
+          <button class="menu-toggle" id="menuToggle">☰</button>
+          <h1 class="page-title" id="pageTitle">Ngetem</h1>
+          <div class="header-right">
+            <div class="status-badge" id="statusBadge">
+              <span class="status-dot"></span>
+              <span>Tidak Ngetem</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Page: Ngetem -->
+        <div class="page-content active" id="page-ngetem">
+          <div class="ngetem-container">
+            <!-- Status Card -->
+            <div class="status-card">
+              <div class="status-info">
+                <h3>Status Ngetem</h3>
+                <p id="statusMessage">Kamu belum mulai ngetem hari ini</p>
+                <div
+                  class="status-details"
+                  id="statusDetails"
+                  style="display: none"
+                >
+                  <div class="detail-item">
+                    <span class="label">📍 Lokasi:</span>
+                    <span class="value" id="currentLocation">-</span>
+                  </div>
+                  <div class="detail-item">
+                    <span class="label">⏰ Mulai Ngetem:</span>
+                    <span class="value" id="startTime">-</span>
+                  </div>
+                  <div class="detail-item">
+                    <span class="label">⏱️ Durasi:</span>
+                    <span class="value" id="duration">00:00:00</span>
+                  </div>
+                </div>
+              </div>
+              <button class="btn-ngetem" id="btnNgetem">🚴‍♂️ Mulai Ngetem</button>
+            </div>
+
+            <!-- Map Card -->
+            <div class="map-card">
+              <div class="map-header">
+                <h3>📍 Peta Lokasi</h3>
+                <button class="btn-refresh" id="btnRefreshLocation" disabled>
+                  🔄 Refresh Lokasi
+                </button>
+              </div>
+              <div id="map" class="map-container"></div>
+              <div class="map-footer">
+                <button class="btn-share" id="btnShareLocation" disabled>
+                  📤 Bagikan Lokasi
+                </button>
+                <p class="map-hint">⚠️ Nyalakan GPS untuk share lokasi</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Page: Menu -->
+        <div class="page-content" id="page-menu">
+          <div class="menu-header">
+            <h2>Menu Kopi Hari Ini</h2>
+            <p>Atur ketersediaan menu yang kamu jual</p>
+          </div>
+
+          <div class="menu-filters">
+            <button class="filter-btn active" data-filter="all">Semua</button>
+            <button class="filter-btn" data-filter="coffee">Kopi</button>
+            <button class="filter-btn" data-filter="noncoffee">Non-Kopi</button>
+          </div>
+
+          <div class="menu-grid" id="menuGrid">
+            <!-- Menu items will be loaded here -->
+          </div>
+        </div>
+
+        <!-- Page: History -->
+        <div class="page-content" id="page-history">
+          <div class="history-header">
+            <h2>Riwayat Ngetem</h2>
+            <select class="filter-select">
+              <option>Hari Ini</option>
+              <option>Minggu Ini</option>
+              <option>Bulan Ini</option>
+            </select>
+          </div>
+
+          <div class="history-list" id="historyList">
+            <div class="empty-state">
+              <div class="empty-icon">📊</div>
+              <h3>Belum Ada Riwayat</h3>
+              <p>Mulai ngetem untuk melihat riwayat aktivitas</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Page: Profile -->
+        <div class="page-content" id="page-profile">
+          <div class="profile-container">
+            <div class="profile-card">
+              <div class="profile-avatar">☕</div>
+              <h2 id="profileName">Loading...</h2>
+              <p id="profileUsername">@username</p>
+
+              <div class="profile-stats">
+                <div class="stat-item">
+                  <div class="stat-value">0</div>
+                  <div class="stat-label">Total Ngetem</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-value">0 jam</div>
+                  <div class="stat-label">Total Durasi</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="profile-info">
+              <h3>Informasi Akun</h3>
+              <div class="info-item">
+                <span class="info-label">Username:</span>
+                <span class="info-value" id="infoUsername">-</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Nama Lengkap:</span>
+                <span class="info-value" id="infoName">-</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Status:</span>
+                <span class="info-value">Riders KSJ Aktif</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Modal GPS Permission -->
+    <div class="modal" id="gpsModal">
+      <div class="modal-content">
+        <h3>📍 Izin Akses Lokasi</h3>
+        <p>
+          Aplikasi membutuhkan akses ke lokasi GPS kamu untuk berbagi posisi
+          ngetem dengan customer.
+        </p>
+        <div class="modal-actions">
+          <button class="btn-cancel" id="btnCancelGPS">Batal</button>
+          <button class="btn-allow" id="btnAllowGPS">Izinkan GPS</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.0.1/mapbox-gl.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
