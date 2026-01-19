@@ -9,18 +9,33 @@
       href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
       rel="stylesheet"
     />
+
+    <!-- Google Identity Services (Sign in with Google) -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
   </head>
   <body>
     <div class="container">
       <div class="form-box login">
-        <form action="#">
+        <form id="customerLoginForm" action="#">
           <h1>Login</h1>
           <div class="input-box">
-            <input type="text" placeholder="Username" required />
+            <input
+              id="loginUsername"
+              type="text"
+              placeholder="Username"
+              autocomplete="username"
+              required
+            />
             <i class="bx bxs-user"></i>
           </div>
           <div class="input-box">
-            <input type="password" placeholder="Password" required />
+            <input
+              id="loginPassword"
+              type="password"
+              placeholder="Password"
+              autocomplete="current-password"
+              required
+            />
             <i class="bx bxs-lock-alt"></i>
           </div>
           <div class="forgot-link">
@@ -29,36 +44,64 @@
           <button type="submit" class="btn">Login</button>
           <p>or login with</p>
           <div class="social-icons">
-            <a href="#" class="google-btn">
+            <button type="button" class="google-btn" id="googleBtnLogin">
               <i class="bx bxl-google"></i>
               <span>Continue with Google</span>
-            </a>
+            </button>
+            <div
+              id="googleSignInLogin"
+              class="google-gis"
+              aria-hidden="true"
+            ></div>
           </div>
         </form>
       </div>
 
       <div class="form-box register">
-        <form action="#">
+        <form id="customerRegisterForm" action="#">
           <h1>Registration</h1>
           <div class="input-box">
-            <input type="text" placeholder="Username" required />
+            <input
+              id="registerUsername"
+              type="text"
+              placeholder="Username"
+              autocomplete="username"
+              required
+            />
             <i class="bx bxs-user"></i>
           </div>
           <div class="input-box">
-            <input type="email" placeholder="Email" required />
+            <input
+              id="registerEmail"
+              type="email"
+              placeholder="Email"
+              autocomplete="email"
+              required
+            />
             <i class="bx bxs-envelope"></i>
           </div>
           <div class="input-box">
-            <input type="password" placeholder="Password" required />
+            <input
+              id="registerPassword"
+              type="password"
+              placeholder="Password"
+              autocomplete="new-password"
+              required
+            />
             <i class="bx bxs-lock-alt"></i>
           </div>
           <button type="submit" class="btn">Register</button>
           <p>or register with</p>
           <div class="social-icons">
-            <a href="#" class="google-btn">
+            <button type="button" class="google-btn" id="googleBtnRegister">
               <i class="bx bxl-google"></i>
               <span>Continue with Google</span>
-            </a>
+            </button>
+            <div
+              id="googleSignInRegister"
+              class="google-gis"
+              aria-hidden="true"
+            ></div>
           </div>
         </form>
       </div>
@@ -66,7 +109,7 @@
       <div class="toggle-box">
         <div class="toggle-panel toggle-left">
           <div class="logo">
-            <img src="LOGO.png" alt="" />
+            <img src="../LOGO3.png" alt="" />
           </div>
           <h1>Hello!</h1>
           <p>Don't have an account?</p>
@@ -75,7 +118,7 @@
 
         <div class="toggle-panel toggle-right">
           <div class="logo">
-            <img src="LOGO.png" alt="" />
+            <img src="../LOGO3.png" alt="" />
           </div>
           <h1>Welcome Back!</h1>
           <p>Already have an account?</p>

@@ -1,211 +1,543 @@
 <!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dashboard - Riders KSJ</title>
-    <link
-      href="https://api.mapbox.com/mapbox-gl-js/v3.0.1/mapbox-gl.css"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="rider.css" />
-  </head>
-  <body>
-    <div class="dashboard">
-      <!-- Sidebar -->
-      <aside class="sidebar">
-        <div class="sidebar-header">
-          <div class="logo">☕</div>
-          <div class="brand">
-            <h2>Riders KSJ</h2>
-            <p id="riderName">Loading...</p>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet" />
+
+  <!-- Feather Icons -->
+  <script src="https://unpkg.com/feather-icons"></script>
+
+  <!-- Mapbox -->
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.0.1/mapbox-gl.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="rider.css" />
+</head>
+
+<body>
+  <div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <img src="../Customer/LOGO.png" alt="KSJ Logo" onerror="this.style.display='none'" />
+        </div>
+        <div class="brand">
+          <h2>RIDERS</h2>
+          <p id="riderName">Loading...</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-page="ngetem">
+          <i data-feather="map-pin"></i>
+          <span>Ngetem</span>
+        </a>
+        <a href="#" class="nav-item" data-page="menu">
+          <i data-feather="coffee"></i>
+          <span>Menu Kopi</span>
+        </a>
+        <a href="#" class="nav-item" data-page="chat">
+          <i data-feather="message-circle"></i>
+          <span>Chat</span>
+        </a>
+        <a href="#" class="nav-item" data-page="history">
+          <i data-feather="bar-chart-2"></i>
+          <span>Riwayat</span>
+        </a>
+        <a href="#" class="nav-item" data-page="profile">
+          <i data-feather="user"></i>
+          <span>Profil</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="logoutBtn">
+          <i data-feather="log-out"></i>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="top-header">
+        <button class="menu-toggle" id="menuToggle">
+          <i data-feather="menu"></i>
+        </button>
+        <h1 class="page-title" id="pageTitle">Ngetem</h1>
+        <div class="header-right">
+          <div class="status-badge" id="statusBadge">
+            <span class="status-dot"></span>
+            <span>Tidak Ngetem</span>
           </div>
         </div>
+      </header>
 
-        <nav class="sidebar-nav">
-          <a href="#" class="nav-item active" data-page="ngetem">
-            <span class="icon">📍</span>
-            <span>Ngetem</span>
-          </a>
-          <a href="#" class="nav-item" data-page="menu">
-            <span class="icon">☕</span>
-            <span>Menu Kopi</span>
-          </a>
-          <a href="#" class="nav-item" data-page="history">
-            <span class="icon">📊</span>
-            <span>Riwayat</span>
-          </a>
-          <a href="#" class="nav-item" data-page="profile">
-            <span class="icon">👤</span>
-            <span>Profil</span>
-          </a>
-        </nav>
-
-        <div class="sidebar-footer">
-          <button class="btn-logout" id="logoutBtn">
-            <span class="icon">🚪</span>
-            Keluar
-          </button>
-        </div>
-      </aside>
-
-      <!-- Main Content -->
-      <main class="main-content">
-        <!-- Header -->
-        <header class="top-header">
-          <button class="menu-toggle" id="menuToggle">☰</button>
-          <h1 class="page-title" id="pageTitle">Ngetem</h1>
-          <div class="header-right">
-            <div class="status-badge" id="statusBadge">
-              <span class="status-dot"></span>
-              <span>Tidak Ngetem</span>
-            </div>
-          </div>
-        </header>
-
-        <!-- Page: Ngetem -->
-        <div class="page-content active" id="page-ngetem">
-          <div class="ngetem-container">
-            <!-- Status Card -->
-            <div class="status-card">
-              <div class="status-info">
-                <h3>Status Ngetem</h3>
-                <p id="statusMessage">Kamu belum mulai ngetem hari ini</p>
-                <div
-                  class="status-details"
-                  id="statusDetails"
-                  style="display: none"
-                >
-                  <div class="detail-item">
-                    <span class="label">📍 Lokasi:</span>
+      <!-- Page: Ngetem -->
+      <div class="page-content active" id="page-ngetem">
+        <div class="ngetem-container">
+          <!-- Status Card -->
+          <div class="status-card">
+            <div class="status-info">
+              <h3>
+                <i data-feather="activity"></i>
+                Status Ngetem
+              </h3>
+              <p id="statusMessage">Kamu belum mulai ngetem hari ini</p>
+              <div class="status-details" id="statusDetails" style="display: none">
+                <div class="detail-item">
+                  <i data-feather="map-pin"></i>
+                  <div class="detail-content">
+                    <span class="label">Lokasi:</span>
                     <span class="value" id="currentLocation">-</span>
                   </div>
-                  <div class="detail-item">
-                    <span class="label">⏰ Mulai Ngetem:</span>
+                </div>
+                <div class="detail-item">
+                  <i data-feather="clock"></i>
+                  <div class="detail-content">
+                    <span class="label">Mulai Ngetem:</span>
                     <span class="value" id="startTime">-</span>
                   </div>
-                  <div class="detail-item">
-                    <span class="label">⏱️ Durasi:</span>
+                </div>
+                <div class="detail-item">
+                  <i data-feather="watch"></i>
+                  <div class="detail-content">
+                    <span class="label">Durasi:</span>
                     <span class="value" id="duration">00:00:00</span>
                   </div>
                 </div>
-              </div>
-              <button class="btn-ngetem" id="btnNgetem">🚴‍♂️ Mulai Ngetem</button>
-            </div>
-
-            <!-- Map Card -->
-            <div class="map-card">
-              <div class="map-header">
-                <h3>📍 Peta Lokasi</h3>
-                <button class="btn-refresh" id="btnRefreshLocation" disabled>
-                  🔄 Refresh Lokasi
-                </button>
-              </div>
-              <div id="map" class="map-container"></div>
-              <div class="map-footer">
-                <button class="btn-share" id="btnShareLocation" disabled>
-                  📤 Bagikan Lokasi
-                </button>
-                <p class="map-hint">⚠️ Nyalakan GPS untuk share lokasi</p>
+                <div class="detail-item">
+                  <i data-feather="map-pin"></i>
+                  <div class="detail-content">
+                    <span class="label">Patokan:</span>
+                    <span class="value" id="currentLandmark">-</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Page: Menu -->
-        <div class="page-content" id="page-menu">
-          <div class="menu-header">
-            <h2>Menu Kopi Hari Ini</h2>
+          <!-- Map Card -->
+          <div class="map-card">
+            <div class="map-header">
+              <h3>
+                <i data-feather="map"></i>
+                Peta Lokasi
+              </h3>
+              <button class="btn-refresh" id="btnRefreshLocation" disabled>
+                <i data-feather="refresh-cw"></i>
+                <span>Refresh</span>
+              </button>
+            </div>
+            <div id="map" class="map-container"></div>
+            <div class="map-footer">
+              <button class="btn-ngetem" id="btnNgetem">
+                <i data-feather="navigation"></i>
+                <span>Mulai Ngetem</span>
+              </button>
+              <p class="map-hint">
+                <i data-feather="alert-circle"></i>
+                Nyalakan GPS untuk share lokasi
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page: Menu -->
+      <div class="page-content" id="page-menu">
+        <div class="menu-header">
+          <div>
+            <h2>
+              <i data-feather="coffee"></i>
+              Menu Kopi Hari Ini
+            </h2>
             <p>Atur ketersediaan menu yang kamu jual</p>
           </div>
-
-          <div class="menu-filters">
-            <button class="filter-btn active" data-filter="all">Semua</button>
-            <button class="filter-btn" data-filter="coffee">Kopi</button>
-            <button class="filter-btn" data-filter="noncoffee">Non-Kopi</button>
-          </div>
-
-          <div class="menu-grid" id="menuGrid">
-            <!-- Menu items will be loaded here -->
-          </div>
+          <button class="btn-add-menu" id="btnAddMenu" style="display: none;">
+            <i data-feather="plus-circle"></i>
+            <span>Tambah Menu</span>
+          </button>
         </div>
 
-        <!-- Page: History -->
-        <div class="page-content" id="page-history">
-          <div class="history-header">
-            <h2>Riwayat Ngetem</h2>
-            <select class="filter-select">
-              <option>Hari Ini</option>
-              <option>Minggu Ini</option>
-              <option>Bulan Ini</option>
-            </select>
-          </div>
-
-          <div class="history-list" id="historyList">
-            <div class="empty-state">
-              <div class="empty-icon">📊</div>
-              <h3>Belum Ada Riwayat</h3>
-              <p>Mulai ngetem untuk melihat riwayat aktivitas</p>
-            </div>
-          </div>
+        <div class="menu-filters">
+          <button class="filter-btn active" data-filter="all">
+            <i data-feather="grid"></i>
+            <span>Semua</span>
+          </button>
+          <button class="filter-btn" data-filter="coffee">
+            <i data-feather="coffee"></i>
+            <span>Kopi</span>
+          </button>
+          <button class="filter-btn" data-filter="non-coffee">
+            <i data-feather="droplet"></i>
+            <span>Non-Kopi</span>
+          </button>
+          <button class="filter-btn" data-filter="food">
+            <i data-feather="shopping-bag"></i>
+            <span>Makanan</span>
+          </button>
         </div>
 
-        <!-- Page: Profile -->
-        <div class="page-content" id="page-profile">
-          <div class="profile-container">
-            <div class="profile-card">
-              <div class="profile-avatar">☕</div>
-              <h2 id="profileName">Loading...</h2>
-              <p id="profileUsername">@username</p>
+        <div class="menu-grid" id="menuGrid">
+          <!-- Menu items will be loaded here -->
+          <div class="empty-state-menu">
+            <i data-feather="package" class="empty-icon"></i>
+            <h3>Belum Ada Menu</h3>
+            <p>Tambahkan menu pertama kamu</p>
+            <button class="btn-add-first" onclick="document.getElementById('btnAddMenu').click()">
+              <i data-feather="plus"></i>
+              <span>Tambah Menu</span>
+            </button>
+          </div>
+        </div>
+      </div>
 
-              <div class="profile-stats">
-                <div class="stat-item">
-                  <div class="stat-value">0</div>
-                  <div class="stat-label">Total Ngetem</div>
-                </div>
-                <div class="stat-item">
-                  <div class="stat-value">0 jam</div>
-                  <div class="stat-label">Total Durasi</div>
+      <!-- Page: Chat -->
+      <div class="page-content" id="page-chat">
+        <div class="chat-app">
+          <!-- Sidebar list -->
+          <aside class="rider-list" id="riderList">
+            <header class="rider-list__header">
+              <div class="header-title">
+                <h2>Chat Customer</h2>
+              </div>
+              <div class="search-wrapper">
+                <button type="button" class="search-icon-btn" id="searchIconBtn">
+                  <i data-feather="search"></i>
+                </button>
+                <input id="search" type="text" placeholder="Cari percakapan..." aria-label="Cari percakapan" />
+              </div>
+            </header>
+            <ul class="rider-list__items" id="riders"></ul>
+          </aside>
+
+          <!-- Chat panel -->
+          <section class="chat-panel" id="chatPanel" aria-live="polite">
+            <div class="chat-panel__header">
+              <button id="backBtn" class="back-btn" aria-label="Kembali" type="button">
+                <i data-feather="arrow-left"></i>
+              </button>
+              <div class="chat-title">
+                <div class="avatar" id="chatAvatar"></div>
+                <div class="chat-info">
+                  <div id="chatName" class="chat-name">
+                    Pilih percakapan untuk mulai chat
+                  </div>
+                  <div id="chatStatus" class="chat-status">
+                    <i data-feather="circle" class="status-icon"></i>
+                    <span>Offline</span>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div class="profile-info">
-              <h3>Informasi Akun</h3>
-              <div class="info-item">
+            <div class="chat-panel__body" id="messages">
+              <div class="empty">
+                <i data-feather="message-square"></i>
+                <p>Belum ada pesan. Pilih percakapan untuk memulai.</p>
+              </div>
+            </div>
+
+            <form id="composer" class="composer" aria-label="Kirim pesan">
+              <div class="input-wrapper">
+                <input id="messageInput" type="text" placeholder="Ketik pesan..." autocomplete="off" disabled
+                  aria-label="Ketik pesan" />
+              </div>
+              <button type="submit" id="sendBtn" disabled aria-label="Kirim">
+                <i data-feather="send"></i>
+                <span>Kirim</span>
+              </button>
+            </form>
+          </section>
+        </div>
+      </div>
+
+      <!-- Page: History -->
+      <div class="page-content" id="page-history">
+        <div class="history-header">
+          <h2>
+            <i data-feather="bar-chart-2"></i>
+            Riwayat Ngetem
+          </h2>
+          <select class="filter-select">
+            <option>Hari Ini</option>
+            <option>Minggu Ini</option>
+            <option>Bulan Ini</option>
+          </select>
+        </div>
+
+        <div class="history-list" id="historyList">
+          <div class="empty-state">
+            <i data-feather="inbox" class="empty-icon"></i>
+            <h3>Belum Ada Riwayat</h3>
+            <p>Mulai ngetem untuk melihat riwayat aktivitas</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page: Profile -->
+      <div class="page-content" id="page-profile">
+        <div class="profile-container">
+          <div class="profile-card">
+            <div class="profile-avatar" id="profileAvatar">
+              <img id="profileAvatarImg" src="../Customer/img/Calf logo.png" alt="Brand Logo"
+                style="display: none; width: 100%; height: 100%; object-fit: contain;">
+              <i data-feather="user"></i>
+            </div>
+            <h2 id="profileName">Loading...</h2>
+            <p id="profileUsername">@username</p>
+
+            <button class="btn-edit-profile" id="btnEditProfile">
+              <i data-feather="edit-2"></i>
+              <span>Edit Profil</span>
+            </button>
+
+            <div class="profile-stats">
+              <div class="stat-item">
+                <i data-feather="map-pin"></i>
+                <div class="stat-value">0</div>
+                <div class="stat-label">Total Ngetem</div>
+              </div>
+              <div class="stat-item">
+                <i data-feather="clock"></i>
+                <div class="stat-value">0 jam</div>
+                <div class="stat-label">Total Durasi</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-info">
+            <h3>
+              <i data-feather="info"></i>
+              Informasi Akun
+            </h3>
+            <div class="info-item">
+              <i data-feather="user"></i>
+              <div class="info-content">
                 <span class="info-label">Username:</span>
                 <span class="info-value" id="infoUsername">-</span>
               </div>
-              <div class="info-item">
+            </div>
+            <div class="info-item">
+              <i data-feather="edit-3"></i>
+              <div class="info-content">
                 <span class="info-label">Nama Lengkap:</span>
                 <span class="info-value" id="infoName">-</span>
               </div>
-              <div class="info-item">
+            </div>
+            <div class="info-item">
+              <i data-feather="phone"></i>
+              <div class="info-content">
+                <span class="info-label">No. Telepon:</span>
+                <span class="info-value" id="infoPhone">-</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <i data-feather="award"></i>
+              <div class="info-content">
+                <span class="info-label">Brand:</span>
+                <span class="info-value" id="infoBrand">-</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <i data-feather="check-circle"></i>
+              <div class="info-content">
                 <span class="info-label">Status:</span>
-                <span class="info-value">Riders KSJ Aktif</span>
+                <span class="info-value status-active">Aktif</span>
               </div>
             </div>
           </div>
         </div>
-      </main>
-    </div>
+      </div>
+    </main>
+  </div>
 
-    <!-- Modal GPS Permission -->
-    <div class="modal" id="gpsModal">
-      <div class="modal-content">
-        <h3>📍 Izin Akses Lokasi</h3>
-        <p>
-          Aplikasi membutuhkan akses ke lokasi GPS kamu untuk berbagi posisi
-          ngetem dengan customer.
-        </p>
-        <div class="modal-actions">
-          <button class="btn-cancel" id="btnCancelGPS">Batal</button>
-          <button class="btn-allow" id="btnAllowGPS">Izinkan GPS</button>
-        </div>
+  <!-- Modal Confirm Ngetem -->
+  <div class="modal" id="gpsModal">
+    <div class="modal-content">
+      <div class="modal-icon">
+        <i data-feather="map-pin"></i>
+      </div>
+      <h3>Mulai Ngetem?</h3>
+      <p>Setuju untuk mulai ngetem sekarang?</p>
+      <div class="modal-field">
+        <label for="landmarkModalInput">Patokan (opsional)</label>
+        <input id="landmarkModalInput" class="modal-input" type="text"
+          placeholder="Contoh: depan Indomaret, samping masjid" autocomplete="off" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="btnCancelGPS">
+          <i data-feather="x"></i>
+          <span>Batal</span>
+        </button>
+        <button class="btn-allow" id="btnAllowGPS">
+          <i data-feather="check"></i>
+          <span>Setuju</span>
+        </button>
       </div>
     </div>
+  </div>
 
-    <script src="https://api.mapbox.com/mapbox-gl-js/v3.0.1/mapbox-gl.js"></script>
-    <script src="script.js"></script>
-  </body>
+  <!-- Modal Add Menu -->
+  <div class="modal" id="addMenuModal">
+    <div class="modal-content modal-form">
+      <div class="modal-header-form">
+        <h3>
+          <i data-feather="plus-circle"></i>
+          Tambah Menu Baru
+        </h3>
+        <button class="btn-close-modal" id="btnCloseAddMenu">
+          <i data-feather="x"></i>
+        </button>
+      </div>
+
+      <form id="formAddMenu" class="form-add-menu">
+        <div class="form-group">
+          <label for="menuName">
+            <i data-feather="edit-3"></i>
+            Nama Menu
+          </label>
+          <input type="text" id="menuName" placeholder="Contoh: Kopi Susu Gula Aren" required />
+        </div>
+
+        <div class="form-group">
+          <label for="menuDescription">
+            <i data-feather="file-text"></i>
+            Deskripsi
+          </label>
+          <textarea id="menuDescription" rows="3" placeholder="Deskripsi singkat tentang menu..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="menuPrice">
+            <i data-feather="dollar-sign"></i>
+            Harga (Rp)
+          </label>
+          <input type="number" id="menuPrice" placeholder="25000" min="0" required />
+        </div>
+
+        <div class="form-group">
+          <label for="menuCategory">
+            <i data-feather="tag"></i>
+            Kategori
+          </label>
+          <select id="menuCategory" required>
+            <option value="">Pilih Kategori</option>
+            <option value="coffee">Kopi</option>
+            <option value="noncoffee">Non-Kopi</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="menuImage">
+            <i data-feather="image"></i>
+            Gambar Menu
+          </label>
+          <div class="image-upload-wrapper">
+            <input type="file" id="menuImage" accept="image/*" required />
+            <div class="image-preview" id="imagePreview">
+              <i data-feather="image"></i>
+              <p>Klik untuk upload gambar</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-cancel" id="btnCancelAddMenu">
+            <i data-feather="x"></i>
+            <span>Batal</span>
+          </button>
+          <button type="submit" class="btn-submit">
+            <i data-feather="check"></i>
+            <span>Tambah Menu</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Edit Profile -->
+  <div class="modal" id="editProfileModal">
+    <div class="modal-content modal-form">
+      <div class="modal-header-form">
+        <h3>
+          <i data-feather="edit-2"></i>
+          Edit Profil
+        </h3>
+        <button class="btn-close-modal" id="btnCloseEditProfile">
+          <i data-feather="x"></i>
+        </button>
+      </div>
+
+      <form id="formEditProfile" class="form-add-menu">
+        <div class="form-group">
+          <label for="editName">
+            <i data-feather="user"></i>
+            Nama Lengkap
+          </label>
+          <input type="text" id="editName" placeholder="Masukkan nama lengkap" required />
+        </div>
+
+        <div class="form-group">
+          <label for="editPhone">
+            <i data-feather="phone"></i>
+            No. Telepon
+          </label>
+          <input type="tel" id="editPhone" placeholder="08123456789" required />
+        </div>
+
+        <div class="form-group">
+          <label for="editBrand">
+            <i data-feather="award"></i>
+            Brand
+          </label>
+          <select id="editBrand" required>
+            <option value="">Pilih Brand</option>
+            <option value="calf">Calf Coffee</option>
+            <option value="sejutajiwa">Sejuta Jiwa</option>
+            <option value="jago">Jago</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="editPassword">
+            <i data-feather="lock"></i>
+            Password Baru (opsional)
+          </label>
+          <input type="password" id="editPassword" placeholder="Kosongkan jika tidak ingin mengubah" />
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-cancel" id="btnCancelEditProfile">
+            <i data-feather="x"></i>
+            <span>Batal</span>
+          </button>
+          <button type="submit" class="btn-submit">
+            <i data-feather="check"></i>
+            <span>Simpan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.0.1/mapbox-gl.js"></script>
+  <script>
+    // Initialize Feather Icons
+    feather.replace();
+  </script>
+  <script src="script.js"></script>
+</body>
+
 </html>

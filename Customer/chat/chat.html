@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
   <head>
     <meta charset="utf-8" />
@@ -14,11 +14,27 @@
       <aside class="rider-list" id="riderList">
         <header class="rider-list__header">
           <div class="header-title">
-            <i data-feather="message-circle"></i>
+            <a
+              href="../index.html#heroes-section"
+              class="page-back-btn"
+              id="pageBackBtn"
+              aria-label="Kembali ke Beranda"
+              title="Kembali"
+            >
+              <i data-feather="arrow-left"></i>
+            </a>
             <h2>Chat Riders</h2>
           </div>
           <div class="search-wrapper">
-            <i data-feather="search"></i>
+            <button
+              type="button"
+              class="search-icon-btn"
+              id="searchIconBtn"
+              aria-label="Cari rider"
+              title="Cari"
+            >
+              <i data-feather="search"></i>
+            </button>
             <input
               id="search"
               type="text"
@@ -44,7 +60,7 @@
                 Pilih rider untuk mulai chat
               </div>
               <div id="chatStatus" class="chat-status">
-                <i data-feather="circle" class="status-icon"></i>
+                <i data-feather="disc" class="status-icon"></i>
                 <span>Offline</span>
               </div>
             </div>

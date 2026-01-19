@@ -56,7 +56,9 @@ form {
   text-align: center;
   padding: 40px;
   z-index: 1;
-  transition: 0.6s ease-in-out 1.2s, visibility 0s 1s;
+  transition:
+    0.6s ease-in-out 1.2s,
+    visibility 0s 1s;
 }
 
 .container.active .form-box {
@@ -145,8 +147,16 @@ form {
 
 .social-icons {
   display: flex;
+  flex-direction: column;
+  gap: 10px;
   justify-content: center;
   margin-top: 10px;
+}
+
+/* Keep the page looking like the original custom button.
+   (GIS can still work via prompt() from JS.) */
+.google-gis {
+  display: none;
 }
 
 /* Google Button Styling */
@@ -334,6 +344,8 @@ form {
     height: 30%;
     padding: 15px;
     z-index: 5;
+    opacity: 1;
+    transition: none;
   }
 
   .toggle-panel.toggle-left {
@@ -341,24 +353,30 @@ form {
     left: 0;
     right: auto;
     bottom: auto;
+    opacity: 1;
   }
 
   .container.active .toggle-panel.toggle-left {
-    top: -30%;
+    top: 0;
     left: 0;
+    opacity: 0;
+    pointer-events: none;
   }
 
   .toggle-panel.toggle-right {
     top: auto;
     right: 0;
     left: auto;
-    bottom: -30%;
+    bottom: 0;
+    opacity: 0;
   }
 
   .container.active .toggle-panel.toggle-right {
     top: auto;
     bottom: 0;
     right: 0;
+    opacity: 1;
+    pointer-events: auto;
   }
 
   .toggle-panel h1 {
@@ -410,14 +428,15 @@ form {
     width: 100%;
     height: 70%;
     padding: 20px 18px;
-    z-index: 4;
-    transition: 0.6s ease-in-out;
+    z-index: 6;
+    transition: none;
   }
 
   .form-box.login {
     visibility: visible;
     opacity: 1;
     top: 30%;
+    pointer-events: auto;
   }
 
   .form-box.register {
@@ -425,12 +444,14 @@ form {
     opacity: 0;
     position: absolute;
     top: 30%;
+    pointer-events: none;
   }
 
   .container.active .form-box.login {
     visibility: hidden;
     opacity: 0;
     top: 30%;
+    pointer-events: none;
   }
 
   .container.active .form-box.register {
@@ -438,6 +459,7 @@ form {
     opacity: 1;
     top: 0;
     height: 70%;
+    pointer-events: auto;
   }
 
   .container.active .form-box {

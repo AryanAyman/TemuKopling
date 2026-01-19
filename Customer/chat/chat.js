@@ -1,42 +1,12 @@
 (() => {
-  // Data riders yang sama dengan tracking.html
-  const riders = [
-    {
-      id: "r1",
-      name: "Riders KSJ - Budi",
-      status: "Online",
-      last: "Siap antar kopi!",
-      coords: [106.8229, -6.2088],
-    },
-    {
-      id: "r2",
-      name: "Riders KSJ - Andi",
-      status: "Online",
-      last: "Tersedia untuk pesanan",
-      coords: [106.8211, -6.1944],
-    },
-    {
-      id: "r3",
-      name: "Riders KSJ - Dewi",
-      status: "Online",
-      last: "Ready untuk antar",
-      coords: [106.8317, -6.2297],
-    },
-    {
-      id: "r4",
-      name: "Riders KSJ - Rudi",
-      status: "Online",
-      last: "Menunggu pesanan",
-      coords: [106.8304, -6.2241],
-    },
-    {
-      id: "r5",
-      name: "Riders KSJ - Siti",
-      status: "Online",
-      last: "Siap melayani",
-      coords: [106.8282, -6.2181],
-    },
-  ];
+  const isLoggedIn =
+    localStorage.getItem("customerLoggedIn") === "true" &&
+    Boolean(localStorage.getItem("customerSession"));
+  if (!isLoggedIn) {
+    const next = encodeURIComponent("../chat/chat.html");
+    window.location.href = `../account/login.html?next=${next}`;
+    return;
+  }
 
   const DOM = {
     riders: document.getElementById("riders"),
@@ -51,21 +21,152 @@
     riderListEl: document.getElementById("riderList"),
     chatPanel: document.getElementById("chatPanel"),
     search: document.getElementById("search"),
+    searchIconBtn: document.getElementById("searchIconBtn"),
   };
 
   let current = null;
   const STORAGE_KEY = "ksj_chats_v1";
+  const RIDER_LOCATIONS_KEY = "ksj_rider_locations_v1";
+  const SHARED_RIDER_LOCATION_KEY = "sharedRiderLocation";
+
+  function safeJsonParse(raw, fallback) {
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return fallback;
+    }
+  }
+
+  function coordsOk(coords) {
+    return (
+      Array.isArray(coords) &&
+      coords.length === 2 &&
+      Number.isFinite(coords[0]) &&
+      Number.isFinite(coords[1])
+    );
+  }
+
+  function defaultRiderName(id) {
+    const clean = String(id || "").trim();
+    if (!clean) return "Raiders";
+    return `Raiders ${clean}`;
+  }
+
+  function normalizeChatsStore(parsed) {
+    // Canonical schema:
+    // { [riderId]: Array<{from:"customer"|"rider", text:string, ts:number}> }
+    if (!parsed || typeof parsed !== "object") return {};
+
+    // Legacy Riders schema: {conversations:{...}}
+    if (parsed.conversations && typeof parsed.conversations === "object") {
+      // Cannot safely map multiple conversations to rider IDs here.
+      return {};
+    }
+
+    const out = {};
+    Object.entries(parsed).forEach(([id, msgs]) => {
+      if (!Array.isArray(msgs)) return;
+      out[id] = msgs
+        .map((m) => {
+          const fromRaw = String(m?.from || "");
+          const from =
+            fromRaw === "me"
+              ? "customer"
+              : fromRaw === "them"
+                ? "rider"
+                : fromRaw === "customer" || fromRaw === "rider"
+                  ? fromRaw
+                  : "customer";
+          const text = String(m?.text || "");
+          const ts = Number(m?.ts || Date.now());
+          return { from, text, ts };
+        })
+        .filter((m) => m.text.trim());
+    });
+    return out;
+  }
 
   function loadChats() {
     try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-    } catch (e) {
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      return normalizeChatsStore(parsed);
+    } catch {
       return {};
     }
   }
 
   function saveChats(chats) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(chats));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(chats || {}));
+  }
+
+  function getRidersIndex() {
+    const index = new Map();
+
+    // 1) Live riders (currently ngetem)
+    try {
+      const raw = localStorage.getItem(RIDER_LOCATIONS_KEY);
+      const store = raw ? safeJsonParse(raw, null) : null;
+      if (store && typeof store === "object") {
+        Object.entries(store).forEach(([key, shared]) => {
+          const isNgetem = Boolean(shared?.isNgetem);
+          const id = String(shared?.riderId || key || "").trim();
+          if (!id || !isNgetem) return;
+
+          const name =
+            String(shared?.name || "").trim() || defaultRiderName(id);
+          const coords = shared?.coordinates;
+
+          index.set(id, {
+            id,
+            name,
+            status: "Online",
+            last: "Sedang ngetem",
+            coords: coordsOk(coords) ? coords : null,
+          });
+        });
+      }
+    } catch {
+      // ignore
+    }
+
+    // 2) Legacy single rider share (fallback)
+    try {
+      const raw = localStorage.getItem(SHARED_RIDER_LOCATION_KEY);
+      const shared = raw ? safeJsonParse(raw, null) : null;
+      const isNgetem = Boolean(shared?.isNgetem);
+      const id = String(shared?.riderId || "").trim();
+      if (id && isNgetem && !index.has(id)) {
+        const name = String(shared?.name || "").trim() || defaultRiderName(id);
+        const coords = shared?.coordinates;
+        index.set(id, {
+          id,
+          name,
+          status: "Online",
+          last: "Sedang ngetem",
+          coords: coordsOk(coords) ? coords : null,
+        });
+      }
+    } catch {
+      // ignore
+    }
+
+    // 3) Riders with existing chat history (even if offline)
+    const chats = loadChats();
+    Object.keys(chats).forEach((id) => {
+      if (!index.has(id)) {
+        index.set(id, {
+          id,
+          name: defaultRiderName(id),
+          status: "Offline",
+          last: "Mulai chat...",
+          coords: null,
+        });
+      }
+    });
+
+    return Array.from(index.values()).sort((a, b) =>
+      String(a.name).localeCompare(String(b.name), "id"),
+    );
   }
 
   function initials(name) {
@@ -81,42 +182,65 @@
     DOM.riders.innerHTML = "";
     const q = filter.trim().toLowerCase();
     const chats = loadChats();
-    riders
-      .filter((r) => r.name.toLowerCase().includes(q))
-      .forEach((r) => {
-        const li = document.createElement("li");
-        li.className = "rider-item";
-        li.tabIndex = 0;
-        li.dataset.id = r.id;
-        let lastMsg = r.last;
-        if (chats[r.id] && chats[r.id].length) {
-          const lm = chats[r.id].slice(-1)[0];
-          lastMsg = (lm.from === "me" ? "Anda: " : "") + lm.text;
-        }
-        li.innerHTML = `
+    const riders = getRidersIndex().filter((r) =>
+      r.name.toLowerCase().includes(q),
+    );
+
+    if (!riders.length) {
+      DOM.riders.innerHTML =
+        '<li class="rider-item" style="opacity:.75;cursor:default;">Belum ada riders yang ngetem.</li>';
+      return;
+    }
+
+    riders.forEach((r) => {
+      const li = document.createElement("li");
+      li.className = "rider-item";
+      li.tabIndex = 0;
+      li.dataset.id = r.id;
+      let lastMsg = r.last;
+      if (chats[r.id] && chats[r.id].length) {
+        const lm = chats[r.id].slice(-1)[0];
+        lastMsg = (lm.from === "customer" ? "Anda: " : "") + lm.text;
+      }
+      li.innerHTML = `
           <div class="avatar">${initials(r.name)}</div>
           <div class="rider-meta">
             <div class="rider-name">${r.name}</div>
             <div class="rider-last">${lastMsg}</div>
           </div>
         `;
-        li.addEventListener("click", () => openChat(r.id));
-        li.addEventListener("keypress", (e) => {
-          if (e.key === "Enter") openChat(r.id);
-        });
-        if (current && current.id === r.id) li.classList.add("selected");
-        DOM.riders.appendChild(li);
+      li.addEventListener("click", () => openChat(r.id));
+      li.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") openChat(r.id);
       });
+      if (current && current.id === r.id) li.classList.add("selected");
+      DOM.riders.appendChild(li);
+    });
+  }
+
+  function setChatStatus(status) {
+    const normalized = String(status || "Offline").trim();
+    const isOnline = normalized.toLowerCase() === "online";
+    DOM.chatStatus.classList.toggle("Online", isOnline);
+    DOM.chatStatus.classList.toggle("Offline", !isOnline);
+    const span = DOM.chatStatus.querySelector("span");
+    if (span) span.textContent = isOnline ? "Online" : "Offline";
   }
 
   function openChat(id) {
-    current = riders.find((r) => r.id === id);
-    if (!current) return;
+    const riders = getRidersIndex();
+    current = riders.find((r) => r.id === id) || {
+      id,
+      name: defaultRiderName(id),
+      status: "Offline",
+      last: "Mulai chat...",
+      coords: null,
+    };
 
     const chats = loadChats();
     const msgs = chats[id] || [];
     DOM.chatName.textContent = current.name;
-    DOM.chatStatus.textContent = current.status;
+    setChatStatus(current.status);
     DOM.chatAvatar.textContent = initials(current.name);
 
     // highlight selection
@@ -144,13 +268,17 @@
   function renderMessages(msgs) {
     DOM.messages.innerHTML = "";
     if (!msgs.length) {
-      DOM.messages.innerHTML =
-        '<div class="empty">Belum ada pesan. Kirim pesan pertama!</div>';
+      DOM.messages.innerHTML = `
+        <div class="empty">
+          <i data-feather="message-square"></i>
+          <p>Belum ada pesan. Kirim pesan pertama!</p>
+        </div>
+      `;
       return;
     }
     msgs.forEach((m) => {
       const div = document.createElement("div");
-      div.className = "message " + (m.from === "me" ? "me" : "them");
+      div.className = "message " + (m.from === "customer" ? "me" : "them");
       const txt = document.createElement("div");
       txt.className = "text";
       txt.textContent = m.text;
@@ -171,30 +299,10 @@
     if (!current || !text.trim()) return;
     const chats = loadChats();
     chats[current.id] = chats[current.id] || [];
-    const msg = { from: "me", text: text.trim(), ts: Date.now() };
+    const msg = { from: "customer", text: text.trim(), ts: Date.now() };
     chats[current.id].push(msg);
     saveChats(chats);
     renderMessages(chats[current.id]);
-
-    // Simulate reply
-    setTimeout(() => {
-      const replies = [
-        "Terima kasih pesanannya! ☕",
-        "Baik, saya segera antar! 🚴‍♂️",
-        "Pesanan diterima, tunggu sebentar ya! 👍",
-        "Siap, sedang menuju lokasi Anda! 📍",
-        "Oke, langsung saya proses! ✅",
-      ];
-      const reply = {
-        from: "them",
-        text: replies[Math.floor(Math.random() * replies.length)],
-        ts: Date.now(),
-      };
-      const cs = loadChats();
-      cs[current.id].push(reply);
-      saveChats(cs);
-      renderMessages(cs[current.id]);
-    }, 800 + Math.random() * 900);
   }
 
   DOM.composer.addEventListener("submit", (e) => {
@@ -226,16 +334,32 @@
 
   DOM.search.addEventListener("input", (e) => renderRiderList(e.target.value));
 
+  // Search icon -> focus input
+  DOM.searchIconBtn?.addEventListener("click", () => DOM.search?.focus());
+
   // Initialize
   renderRiderList();
+
+  // Live sync with Riders chat via localStorage
+  window.addEventListener("storage", (e) => {
+    if (
+      e.key !== STORAGE_KEY &&
+      e.key !== RIDER_LOCATIONS_KEY &&
+      e.key !== SHARED_RIDER_LOCATION_KEY
+    )
+      return;
+    renderRiderList(DOM.search?.value || "");
+    if (current?.id) {
+      const chats = loadChats();
+      renderMessages(chats[current.id] || []);
+    }
+  });
 
   // Auto-open based on query param: ?rider=r1
   try {
     const qp = new URLSearchParams(window.location.search);
     const openId = qp.get("rider");
-    if (openId && riders.find((r) => r.id === openId)) {
-      setTimeout(() => openChat(openId), 120);
-    }
+    if (openId) setTimeout(() => openChat(openId), 120);
   } catch (e) {
     // ignore
   }

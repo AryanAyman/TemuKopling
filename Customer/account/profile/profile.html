@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile</title>
+    <link rel="stylesheet" href="profile.css" />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="profile-box" role="main">
+      <div class="profile-header">
+        <div class="profile-title">
+          <div class="profile-avatar-wrapper">
+            <div
+              class="profile-avatar"
+              id="avatarBox"
+              aria-label="Foto profile"
+            >
+              <i class="bx bxs-user" style="font-size: 34px; opacity: 0.7"></i>
+            </div>
+            <label for="profilePhoto" class="change-photo-btn">
+              <i class="bx bxs-camera"></i>
+              <span>Ganti foto</span>
+            </label>
+          </div>
+          <div class="profile-meta">
+            <h1 id="titleName">Profile</h1>
+            <p id="titleSub">Edit profile kamu</p>
+          </div>
+        </div>
+      </div>
+
+      <form id="profileForm" action="#">
+        <input id="profilePhoto" type="file" accept="image/*" hidden />
+        <div class="profile-section-text">
+          <h2 class="profile-section-title">Informasi Akun</h2>
+          <p class="profile-section-subtitle">
+            Atur nama, username, dan foto profil kamu.
+          </p>
+        </div>
+        <div class="row">
+          <div class="input-box">
+            <input id="profileName" type="text" placeholder="Nama" required />
+            <i class="bx bxs-user"></i>
+          </div>
+
+          <div class="input-box">
+            <input
+              id="profileUsername"
+              type="text"
+              placeholder="Username"
+              required
+            />
+            <i class="bx bxs-id-card"></i>
+          </div>
+
+          <div class="input-box">
+            <input
+              id="profileEmail"
+              type="email"
+              placeholder="Email"
+              disabled
+            />
+            <i class="bx bxs-envelope"></i>
+          </div>
+        </div>
+
+        <div class="actions">
+          <a href="../../index.html" class="back-link"
+            >&larr; Kembali ke beranda</a
+          >
+          <div class="actions-right">
+            <button type="button" class="btn secondary" id="logoutBtn">
+              Logout
+            </button>
+            <button type="submit" class="btn">Simpan</button>
+          </div>
+        </div>
+
+        <div class="hint">
+          Foto disimpan di browser (localStorage). Untuk demo saja.
+        </div>
+      </form>
+    </div>
+
+    <script src="profile.js"></script>
+  </body>
+</html>

@@ -1,427 +1,527 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Temu KSJ</title>
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&display=swap"
-      rel="stylesheet"
-    />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Temu Kopling - Tracking Kopi Keliling</title>
+  <link rel="icon" type="image/png" sizes="10x10" href="../Customer/LOGO.png" />
 
-    <!-- Feather Icons -->
-    <script src="https://unpkg.com/feather-icons"></script>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet" />
 
-    <!-- My Style -->
-    <link rel="stylesheet" href="../Customer/css/style.css" />
-  </head>
-  <body>
-    <!-- Navbar Start -->
-    <nav class="navbar">
-      <a href="#" class="navbar-logo">
-        <img src="../Customer/LOGO.png" alt="Sejuta Jiwa by Janji Jiwa Logo" />
-      </a>
+  <!-- Feather Icons -->
+  <script src="https://unpkg.com/feather-icons"></script>
 
-      <div class="navbar-nav">
-        <a href="#heroes-section">Beranda</a>
-        <a href="#menu">Menu</a>
-        <a href="#about">Tentang Kami</a>
-        <a href="#contact">Kontak</a>
-      </div>
+  <!-- My Style -->
+  <link rel="stylesheet" href="../Customer/css/style.css" />
+</head>
 
-      <div class="navbar-extra">
-        <!-- Chat Icon Added -->
+<body>
+  <!-- Navbar Start -->
+  <nav class="navbar">
+    <a href="#" class="navbar-logo">
+      <img src="../Customer/LOGO3.png" alt="Temu Kopling - Tracking Kopi Keliling" />
+    </a>
 
-        <a href="chat/chat.html" id="chat-button">
-          <i data-feather="message-circle"></i>
-        </a>
-        <a href="account/login.html" id="login-button">Login</a>
-        <a href="#" id="hamburger-menu">
-          <i data-feather="menu"></i>
-        </a>
-      </div>
-    </nav>
-    <!-- Navbar End -->
-
-    <!-- Mobile Menu Start -->
-    <div class="mobile-menu" id="mobile-menu">
-      <a href="#heroes-section">Cari Riders</a>
+    <div class="navbar-nav">
+      <a href="#heroes-section">Beranda</a>
       <a href="#menu">Menu</a>
       <a href="#about">Tentang Kami</a>
       <a href="#contact">Kontak</a>
-      <a href="account/login.html" id="login-button-mobile">Login</a>
     </div>
-    <!-- Mobile Menu End -->
 
-    <section class="heroes" id="heroes-section">
-      <div class="heroes-container">
-        <div class="heroes-left">
-          <h1 class="heroes-text">
-            Great coffee on a cart,
-            <br />
-            <span class="highlight">good vibes on the go!</span>
-          </h1>
-          <a href="tracking/tracking.html" class="heroes-button">Cari Riders</a>
+    <div class="navbar-extra">
+      <!-- Chat Icon Added -->
+      <a href="chat/chat.html" id="chat-button">
+        <i data-feather="message-circle"></i>
+      </a>
+      <a href="account/login.html" id="login-button">Login</a>
+      <a href="#" id="hamburger-menu">
+        <i data-feather="menu"></i>
+      </a>
+    </div>
+  </nav>
+  <!-- Navbar End -->
+
+  <!-- Mobile Menu Start -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#heroes-section">Beranda</a>
+    <a href="#menu">Menu</a>
+    <a href="#about">Tentang Kami</a>
+    <a href="#contact">Kontak</a>
+    <a href="account/login.html" id="login-button-mobile">Login</a>
+  </div>
+  <!-- Mobile Menu End -->
+
+  <section class="heroes" id="heroes-section">
+    <div class="hero-card">
+      <h1 class="hero-title">
+        Great coffee on a cart,<br />good vibes on the go!
+      </h1>
+      <div class="hero-illustration">
+        <img src="../Customer/coffee-cart.png" alt="Coffee Cart Illustration" />
+      </div>
+    </div>
+    <a href="tracking/tracking.html" class="hero-cta">CARI RIDERS</a>
+  </section>
+
+  <!-- Menu Section Start -->
+  <section class="menu">
+    <div class="menu-container">
+      <div class="menu-header">
+        <h2 class="menu-title" id="menu">
+          Menu <span class="highlight">Favorit</span>
+        </h2>
+        <p class="menu-subtitle">
+          Menu kopi keliling dari berbagai brand yang bisa kamu pesan
+        </p>
+      </div>
+
+      <div class="brand-filter" aria-label="Pilih brand kopi">
+        <button type="button" class="brand-tile brand-tile--jago" data-filter-type="brand" data-filter="jago"
+          aria-label="Filter: Jago">
+          <img src="../Customer/img/jago%20logo.png" alt="Jago" loading="lazy" />
+        </button>
+
+        <button type="button" class="brand-tile" data-filter-type="brand" data-filter="calf" aria-label="Filter: Calf">
+          <img src="../Customer/img/Calf%20logo.png" alt="Calf" loading="lazy" />
+        </button>
+
+        <button type="button" class="brand-tile" data-filter-type="brand" data-filter="sejuta-jiwa"
+          aria-label="Filter: Sejuta Jiwa">
+          <img src="../Customer/img/sejuta%20jiwa%20logo.png" alt="Sejuta Jiwa" loading="lazy" />
+        </button>
+      </div>
+
+      <div class="menu-grid">
+        <!-- Sejuta Jiwa (5 menu) -->
+        <div class="menu-item" data-category="coffee" data-brand="sejuta-jiwa">
+          <div class="menu-item-badge"><i data-feather="thumbs-up"></i></div>
+          <div class="menu-item-image">
+            <img src="../Customer/img/menu/sejuta%20jiwa/es%20kopi%20susu.png" alt="Espresso" />
+          </div>
+          <div class="menu-item-content">
+            <h3 class="menu-item-title">Espresso</h3>
+            <p class="menu-item-desc">
+              Espresso hitam pekat, strong dan bold.
+            </p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">Rp 15.000</span>
+            </div>
+          </div>
         </div>
 
-        <div class="heroes-image">
-          <img
-            src="../Customer/coffee-cart.png"
-            alt="Coffee Cart Illustration"
-          />
+        <div class="menu-item" data-category="coffee" data-brand="sejuta-jiwa">
+          <div class="menu-item-image">
+            <img src="../Customer/img/menu/sejuta%20jiwa/es%20kopi%20susu.png" alt="Americano" />
+          </div>
+          <div class="menu-item-content">
+            <h3 class="menu-item-title">Americano</h3>
+            <p class="menu-item-desc">Kopi hitam ringan, cocok buat daily.</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">Rp 18.000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item" data-category="coffee" data-brand="sejuta-jiwa">
+          <div class="menu-item-image">
+            <img src="../Customer/img/menu/sejuta%20jiwa/es%20kopi%20susu.png" alt="Latte" />
+          </div>
+          <div class="menu-item-content">
+            <h3 class="menu-item-title">Latte</h3>
+            <p class="menu-item-desc">Kopi susu creamy, smooth banget.</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">Rp 22.000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item" data-category="coffee" data-brand="sejuta-jiwa">
+          <div class="menu-item-image">
+            <img src="../Customer/img/menu/sejuta%20jiwa/es%20kopi%20susu.png" alt="es kopi susu" />
+          </div>
+          <div class="menu-item-content">
+            <h3 class="menu-item-title">es kopi susu</h3>
+            <p class="menu-item-desc">Kopi susu gula aren khas Sejuta Jiwa yang melegenda.</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">Rp 15.000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calf (5 menu) -->
+        <div class="menu-item" data-category="coffee" data-brand="calf">
+          <div class="menu-item-image">
+            <img src="../Customer/img/menu/calf/americano.png" alt="americano" />
+          </div>
+          <div class="menu-item-content">
+            <h3 class="menu-item-title">americano</h3>
+            <p class="menu-item-desc">Americano klasik yang segar dan membangkitkan semangat.</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">Rp 16.000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item" data-category="coffee" data-brand="calf">
+          <div class="menu-item-image">
+            <img src="../Customer/img/menu/calf/mocha-jeff.png" alt="mocha-jeff" />
+          </div>
+          <div class="menu-item-content">
+            <h3 class="menu-item-title">mocha-jeff</h3>
+            <p class="menu-item-desc">Paduan kopi dan cokelat premium ala Mocha Jeff.</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">Rp 23.000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item" data-category="coffee" data-brand="calf">
+          <div class="menu-item-image">
+            <img src="../Customer/img/menu/calf/eskopi-reg.png" alt="eskopi-reg" />
+          </div>
+          <div class="menu-item-content">
+            <h3 class="menu-item-title">eskopi-reg</h3>
+            <p class="menu-item-desc">Es Kopi Susu Reguler dengan rasa yang konsisten enak.</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">Rp 25.000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item" data-category="noncoffee" data-brand="calf">
+          <div class="menu-item-image">
+            <img src="../Customer/img/menu/calf/liquid-jeff.png" alt="liquid-jeff" />
+          </div>
+          <div class="menu-item-content">
+            <h3 class="menu-item-title">liquid-jeff</h3>
+            <p class="menu-item-desc">Racikan rahasia Liquid Jeff yang unik dan wajib dicoba.</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">Rp 25.000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item" data-category="coffee" data-brand="calf">
+          <div class="menu-item-image">
+            <img src="../Customer/img/menu/calf/caramel-jeff.png" alt="caramel-jeff" />
+          </div>
+          <div class="menu-item-content">
+            <h3 class="menu-item-title">caramel-jeff</h3>
+            <p class="menu-item-desc">Manisnya karamel berpadu sempurna dalam Caramel Jeff.</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">Rp 27.000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Jago (5 menu) -->
+        <div class="menu-item" data-category="coffee" data-brand="jago">
+          <div class="menu-item-badge"><i data-feather="thumbs-up"></i></div>
+          <div class="menu-item-image">
+            <img src="../Customer/img/menu/jago/kopi%20susu%20jago.png" alt="kopi susu jago" />
+          </div>
+          <div class="menu-item-content">
+            <h3 class="menu-item-title">kopi susu jago</h3>
+            <p class="menu-item-desc">Kopi susu signature Jago dengan cita rasa yang khas.</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">Rp 20.000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item" data-category="coffee" data-brand="jago">
+          <div class="menu-item-image">
+            <img src="../Customer/img/menu/jago/Citrus%20Cold%20Brew.png" alt="Citrus Cold Brew" />
+          </div>
+          <div class="menu-item-content">
+            <h3 class="menu-item-title">Citrus Cold Brew</h3>
+            <p class="menu-item-desc">Kopi seduh dingin dengan sentuhan kesegaran buah jeruk.</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">Rp 24.000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item" data-category="coffee" data-brand="jago">
+          <div class="menu-item-image">
+            <img src="../Customer/img/menu/jago/Salted%20Caramel%20Latte.png" alt="Salted Caramel Latte" />
+          </div>
+          <div class="menu-item-content">
+            <h3 class="menu-item-title">Salted Caramel Latte</h3>
+            <p class="menu-item-desc">Latte creamy dengan perpaduan garam dan karamel yang seimbang.</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">Rp 23.000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item" data-category="noncoffee" data-brand="jago">
+          <div class="menu-item-image">
+            <img src="../Customer/img/menu/jago/matcha.png" alt="matcha" />
+          </div>
+          <div class="menu-item-content">
+            <h3 class="menu-item-title">matcha</h3>
+            <p class="menu-item-desc">Bubuk matcha premium yang dipadukan dengan susu segar.</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">Rp 25.000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item" data-category="noncoffee" data-brand="jago">
+          <div class="menu-item-image">
+            <img src="../Customer/img/menu/jago/chocolate.png" alt="chocolate" />
+          </div>
+          <div class="menu-item-content">
+            <h3 class="menu-item-title">chocolate</h3>
+            <p class="menu-item-desc">Cokelat pekat yang manis dan memanjakan lidah.</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">Rp 21.000</span>
+            </div>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
+  <!-- Menu Section End -->
 
-    <!-- Menu Section Start -->
-    <section class="menu" id="menu">
-      <div class="menu-container">
-        <div class="menu-header">
-          <h2 class="menu-title">
-            Our Special <span class="highlight">Menu</span>
-          </h2>
-          <p class="menu-subtitle">
-            Discover our delicious coffee selections crafted with love ✨
-          </p>
-        </div>
-
-        <div class="menu-filter">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="coffee">Coffee</button>
-          <button class="filter-btn" data-filter="noncoffee">Non Coffee</button>
-        </div>
-
-        <div class="menu-grid">
-          <!-- Menu Item 1 -->
-          <div class="menu-item" data-category="coffee">
-            <div class="menu-item-badge">
-              <i data-feather="thumbs-up"></i>
-            </div>
-            <div class="menu-item-image">
-              <img src="menu-1.jpg" alt="Espresso" />
-            </div>
-            <div class="menu-item-content">
-              <h3 class="menu-item-title">Espresso</h3>
-              <p class="menu-item-desc">
-                Rich and bold espresso shot made from premium beans
-              </p>
-              <div class="menu-item-footer">
-                <span class="menu-item-price">Rp 15.000</span>
-                <span class="stock-status available">Tersedia</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Menu Item 2 -->
-          <div class="menu-item" data-category="coffee">
-            <div class="menu-item-badge">
-              <i data-feather="thumbs-up"></i>
-            </div>
-            <div class="menu-item-image">
-              <img
-                src="../Customer/img/menu/es kopi susu.png"
-                alt="Cappuccino"
-              />
-            </div>
-            <div class="menu-item-content">
-              <h3 class="menu-item-title">Cappuccino</h3>
-              <p class="menu-item-desc">
-                Creamy cappuccino with perfect foam art
-              </p>
-              <div class="menu-item-footer">
-                <span class="menu-item-price">Rp 20.000</span>
-                <span class="stock-status available">Tersedia</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Menu Item 3 -->
-          <div class="menu-item" data-category="coffee">
-            <div class="menu-item-image">
-              <img src="menu-3.jpg" alt="Latte" />
-            </div>
-            <div class="menu-item-content">
-              <h3 class="menu-item-title">Latte</h3>
-              <p class="menu-item-desc">
-                Smooth and creamy latte with silky texture
-              </p>
-              <div class="menu-item-footer">
-                <span class="menu-item-price">Rp 22.000</span>
-                <span class="stock-status unavailable">Habis</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Menu Item 4 -->
-          <div class="menu-item" data-category="noncoffee">
-            <div class="menu-item-image">
-              <img src="menu-4.jpg" alt="Matcha Latte" />
-            </div>
-            <div class="menu-item-content">
-              <h3 class="menu-item-title">Matcha Latte</h3>
-              <p class="menu-item-desc">
-                Fresh matcha green tea latte from Japan
-              </p>
-              <div class="menu-item-footer">
-                <span class="menu-item-price">Rp 25.000</span>
-                <span class="stock-status available">Tersedia</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Menu Item 5 -->
-          <div class="menu-item" data-category="noncoffee">
-            <div class="menu-item-image">
-              <img src="menu-5.jpg" alt="Chocolate" />
-            </div>
-            <div class="menu-item-content">
-              <h3 class="menu-item-title">Ice Chocolate</h3>
-              <p class="menu-item-desc">
-                Rich hot chocolate drink with marshmallow
-              </p>
-              <div class="menu-item-footer">
-                <span class="menu-item-price">Rp 20.000</span>
-                <span class="stock-status available">Tersedia</span>
-              </div>
-            </div>
-          </div>
-        </div>
+  <!-- About Section -->
+  <section class="about" id="about">
+    <div class="about-container">
+      <div class="about-header">
+        <h2 class="about-title">
+          Tentang <span class="highlight">Kami</span>
+        </h2>
+        <p class="about-subtitle">
+          Platform untuk menemukan lokasi gerobak kopi keliling di sekitarmu
+        </p>
       </div>
-    </section>
-    <!-- Menu Section End -->
 
-    <!-- About Section -->
-    <section class="about" id="about">
-      <div class="about-container">
-        <div class="about-header">
-          <h2 class="about-title">
-            Tentang <span class="highlight">Kami</span>
-          </h2>
-          <p class="about-subtitle">
-            Kisah perjalanan kami dimulai dengan passion untuk kopi berkualitas
-          </p>
+      <div class="about-content">
+        <div class="about-left">
+          <img src="../Customer/img/riders.jpg" alt="Tentang Temu Kopling" class="about-image" />
         </div>
-
-        <div class="about-content">
-          <div class="about-left">
-            <img
-              src="../Customer/img/riders.jpg"
-              alt="Tentang Sejuta Jiwa"
-              class="about-image"
-            />
+        <div class="about-right">
+          <div class="about-text">
+            <h3>Apa itu Temu Kopling?</h3>
+            <p>
+              Temu Kopling (Temu Kopi Keliling) adalah platform digital yang
+              memudahkan kamu menemukan lokasi gerobak kopi keliling dari
+              berbagai brand, bukan cuma KSJ saja. Riders akan share lokasi
+              mereka, dan kamu bisa langsung cek di peta!
+            </p>
+            <p>
+              Setiap riders akan membagikan posisi mereka saat sedang
+              berjualan, sehingga kamu bisa lihat gerobak mana yang paling
+              dekat denganmu. Hemat waktu, nikmati kopi favoritmu tanpa harus
+              keliling cari sendiri!
+            </p>
           </div>
-          <div class="about-right">
-            <div class="about-text">
-              <h3>Kami adalah Sejuta Jiwa</h3>
-              <p>
-                Sejuta Jiwa Cafe on Cart adalah gerakan yang membawa kopi
-                berkualitas premium ke setiap sudut kota. Kami percaya bahwa
-                setiap orang berhak menikmati kopi terbaik, di mana pun mereka
-                berada.
-              </p>
-              <p>
-                Dengan menggunakan biji kopi pilihan dari petani lokal dan
-                internasional, kami menciptakan pengalaman kopi yang tak
-                terlupakan di setiap gelas. Tim barista profesional kami siap
-                memberikan pelayanan terbaik dengan senyuman hangat.
-              </p>
-            </div>
 
-            <div class="about-features">
-              <div class="feature-item">
-                <div class="feature-icon">
-                  <i data-feather="coffee"></i>
-                </div>
-                <div class="feature-text">
-                  <h4>Kopi Premium</h4>
-                  <p>Biji kopi pilihan dari seluruh dunia</p>
-                </div>
-              </div>
-
-              <div class="feature-item">
-                <div class="feature-icon">
-                  <i data-feather="truck"></i>
-                </div>
-                <div class="feature-text">
-                  <h4>Delivery Cepat</h4>
-                  <p>Rider profesional siap melayani Anda</p>
-                </div>
-              </div>
-
-              <div class="feature-item">
-                <div class="feature-icon">
-                  <i data-feather="heart"></i>
-                </div>
-                <div class="feature-text">
-                  <h4>Dibuat dengan Cinta</h4>
-                  <p>Setiap secangkir dibuat dengan perhatian</p>
-                </div>
-              </div>
-
-              <div class="feature-item">
-                <div class="feature-icon">
-                  <i data-feather="users"></i>
-                </div>
-                <div class="feature-text">
-                  <h4>Komunitas</h4>
-                  <p>Bergabunglah dengan jutaan pecinta kopi</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="contact" id="contact">
-      <div class="contact-container">
-        <div class="contact-header">
-          <h2 class="contact-title">
-            Hubungi <span class="highlight">Kami</span>
-          </h2>
-          <p class="contact-subtitle">Kami siap membantu Anda kapan saja</p>
-        </div>
-
-        <div class="contact-content">
-          <div class="contact-info">
-            <div class="contact-card">
-              <div class="contact-icon">
+          <div class="about-features">
+            <div class="feature-item">
+              <div class="feature-icon">
                 <i data-feather="map-pin"></i>
               </div>
-              <h3>Lokasi</h3>
-              <p>
-                Jl. Sejuta Jiwa No. 123<br />Jakarta Pusat, DKI Jakarta 12000
-              </p>
+              <div class="feature-text">
+                <h4>Lokasi Terkini</h4>
+                <p>Riders share lokasi mereka saat jualan</p>
+              </div>
             </div>
 
-            <div class="contact-card">
-              <div class="contact-icon">
-                <i data-feather="phone"></i>
+            <div class="feature-item">
+              <div class="feature-icon">
+                <i data-feather="navigation"></i>
               </div>
-              <h3>Telepon</h3>
-              <p>+62 812 3456 7890<br />+62 821 9876 5432</p>
+              <div class="feature-text">
+                <h4>Cek di Peta</h4>
+                <p>Lihat gerobak terdekat dari lokasimu</p>
+              </div>
             </div>
 
-            <div class="contact-card">
-              <div class="contact-icon">
-                <i data-feather="mail"></i>
+            <div class="feature-item">
+              <div class="feature-icon">
+                <i data-feather="coffee"></i>
               </div>
-              <h3>Email</h3>
-              <p>info@sejutajiwacafe.com<br />support@sejutajiwacafe.com</p>
+              <div class="feature-text">
+                <h4>Menu Lengkap</h4>
+                <p>Cek menu dan harga sebelum beli</p>
+              </div>
             </div>
 
-            <div class="contact-card">
-              <div class="contact-icon">
-                <i data-feather="clock"></i>
+            <div class="feature-item">
+              <div class="feature-icon">
+                <i data-feather="users"></i>
               </div>
-              <h3>Jam Operasional</h3>
-              <p>
-                Senin - Jumat: 07:00 - 22:00<br />Sabtu - Minggu: 06:00 - 23:00
-              </p>
+              <div class="feature-text">
+                <h4>Mudah Ditemukan</h4>
+                <p>Tidak perlu lagi keliling cari gerobak</p>
+              </div>
             </div>
-          </div>
-
-          <div class="contact-form">
-            <h3>Kirim Pesan Kepada Kami</h3>
-            <form id="contact-form">
-              <div class="form-group">
-                <input type="text" placeholder="Nama Anda" required />
-              </div>
-              <div class="form-group">
-                <input type="email" placeholder="Email Anda" required />
-              </div>
-              <div class="form-group">
-                <input type="text" placeholder="Nomor Telepon" required />
-              </div>
-              <div class="form-group">
-                <textarea
-                  placeholder="Pesan Anda..."
-                  rows="5"
-                  required
-                ></textarea>
-              </div>
-              <button type="submit" class="submit-btn">Kirim Pesan</button>
-            </form>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="footer-container">
-        <div class="footer-content">
-          <div class="footer-section">
-            <img src="../Customer/LOGO.png" alt="Logo" class="footer-logo" />
-            <p class="footer-desc">
-              Sejuta Jiwa Cafe on Cart membawa pengalaman kopi premium ke setiap
-              sudut kota Anda.
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <div class="contact-container">
+      <div class="contact-header">
+        <h2 class="contact-title">
+          Hubungi <span class="highlight">Kami</span>
+        </h2>
+        <p class="contact-subtitle">
+          Ada pertanyaan, masukan, atau mau join jadi riders Temu Kopling?
+          Kontak kami aja.
+        </p>
+      </div>
+
+      <div class="contact-content">
+        <div class="contact-info">
+          <div class="contact-card">
+            <div class="contact-icon">
+              <i data-feather="map-pin"></i>
+            </div>
+            <h3>Kantor Pusat</h3>
+            <p>Temu Kopling HQ<br />Jakarta Pusat, DKI Jakarta 10110</p>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon">
+              <i data-feather="phone"></i>
+            </div>
+            <h3>Customer & Mitra</h3>
+            <p>+62 812 3456 7890 (WhatsApp)<br />+62 821 9876 5432</p>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon">
+              <i data-feather="mail"></i>
+            </div>
+            <h3>Email</h3>
+            <p>hello@temukopling.com<br />support@temukopling.com</p>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon">
+              <i data-feather="clock"></i>
+            </div>
+            <h3>Operasional Gerobak</h3>
+            <p>
+              Setiap Hari: 06:00 - 22:00<br />*Lokasi gerobak kopi keliling
+              di-update langsung oleh riders
             </p>
-            <div class="social-links">
-              <a href="#" class="social-link">
-                <i data-feather="facebook"></i>
-              </a>
-              <a href="#" class="social-link">
-                <i data-feather="instagram"></i>
-              </a>
-              <a href="#" class="social-link">
-                <i data-feather="twitter"></i>
-              </a>
-              <a href="#" class="social-link">
-                <i data-feather="linkedin"></i>
-              </a>
-            </div>
-          </div>
-
-          <div class="footer-section">
-            <h4 class="footer-title">Menu</h4>
-            <ul class="footer-links">
-              <li><a href="#heroes-section">Cari Riders</a></li>
-              <li><a href="#menu">Menu</a></li>
-              <li><a href="#about">Tentang Kami</a></li>
-              <li><a href="#contact">Kontak</a></li>
-            </ul>
-          </div>
-
-          <div class="footer-section">
-            <h4 class="footer-title">Produk</h4>
-            <ul class="footer-links">
-              <li><a href="#menu">Kopi Premium</a></li>
-              <li><a href="#menu">Non Coffee</a></li>
-              <li><a href="#menu">Menu Terbaru</a></li>
-              <li><a href="#menu">Promo Spesial</a></li>
-            </ul>
-          </div>
-
-          <div class="footer-section">
-            <h4 class="footer-title">Informasi</h4>
-            <ul class="footer-links">
-              <li><a href="#">Kebijakan Privasi</a></li>
-              <li><a href="#">Syarat & Ketentuan</a></li>
-              <li><a href="#">FAQ</a></li>
-              <li><a href="#">Blog</a></li>
-            </ul>
           </div>
         </div>
 
-        <div class="footer-bottom">
-          <p>&copy; 2024 Sejuta Jiwa Cafe on Cart. All rights reserved.</p>
-          <p>Dibuat dengan <span class="heart">❤</span> untuk Anda</p>
+        <div class="contact-form">
+          <h3>Kirim Pesan Kepada Kami</h3>
+          <form id="contact-form">
+            <div class="form-group">
+              <input type="text" placeholder="Nama Anda" required />
+            </div>
+            <div class="form-group">
+              <input type="email" placeholder="Email Anda" required />
+            </div>
+            <div class="form-group">
+              <input type="text" placeholder="Nomor Telepon" required />
+            </div>
+            <div class="form-group">
+              <textarea placeholder="Pesan Anda..." rows="5" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Kirim Pesan</button>
+          </form>
         </div>
       </div>
-    </footer>
+    </div>
+  </section>
 
-    <!-- Feather Icons -->
-    <script>
-      feather.replace();
-    </script>
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <img src="../Customer/LOGO3.png" alt="Logo Temu Kopling" class="footer-logo" />
+          <p class="footer-desc">
+            Temu Kopling - Platform untuk menemukan lokasi gerobak kopi
+            keliling berbagai brand. Cek lokasi riders dan nikmati kopi
+            favoritmu!
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-link">
+              <i data-feather="facebook"></i>
+            </a>
+            <a href="#" class="social-link">
+              <i data-feather="instagram"></i>
+            </a>
+            <a href="#" class="social-link">
+              <i data-feather="twitter"></i>
+            </a>
+            <a href="#" class="social-link">
+              <i data-feather="linkedin"></i>
+            </a>
+          </div>
+        </div>
 
-    <!-- Navbar Script -->
-    <script src="../Customer/js/script.js"></script>
-  </body>
+        <div class="footer-section">
+          <h4 class="footer-title">Navigasi</h4>
+          <ul class="footer-links">
+            <li><a href="#heroes-section">Beranda</a></li>
+            <li><a href="tracking/tracking.html">Cari Riders</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">Tentang Kami</a></li>
+            <li><a href="#contact">Kontak</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4 class="footer-title">Fitur</h4>
+          <ul class="footer-links">
+            <li><a href="tracking/tracking.html">Tracking Riders</a></li>
+            <li><a href="#menu">Menu Kopi</a></li>
+            <li><a href="chat/chat.html">Live Chat</a></li>
+            <li><a href="account/login.html">Akun Saya</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4 class="footer-title">Informasi</h4>
+          <ul class="footer-links">
+            <li><a href="#about">Cara Menggunakan</a></li>
+            <li><a href="#contact">Hubungi Kami</a></li>
+            <li><a href="#about">Tentang Temu Kopling</a></li>
+            <li><a href="#contact">Bantuan & FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          &copy; 2024 Temu Kopling - Tracking Kopi Keliling. All rights
+          reserved.
+        </p>
+        <p>
+          Dibuat dengan <span class="heart">❤</span> untuk pecinta kopi
+          Indonesia
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Feather Icons -->
+  <script>
+    feather.replace();
+  </script>
+
+  <!-- Navbar Script -->
+  <script src="../Customer/js/script.js"></script>
+</body>
+
 </html>
